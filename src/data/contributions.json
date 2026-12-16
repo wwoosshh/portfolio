@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-11-26T03:33:06.612Z",
+  "asOf": "2026-12-16T09:30:05.092Z",
   "author": "wwoosshh",
   "excludeOwners": [
     "wwoosshh",
@@ -140,15 +140,15 @@
       "kind": "issue",
       "number": 198094,
       "title": "[inductor] Scatter result reinplaced into a graph input that a later, unrelated mutation overwrites: y = slice_scatter(x, src); x.zero_(); return y returns zeros",
-      "state": "open",
-      "stateReason": null,
+      "state": "closed",
+      "stateReason": "completed",
       "review": null,
       "url": "https://github.com/pytorch/pytorch/issues/198094",
       "labels": [
         "triaged"
       ],
       "createdAt": "2026-09-22T02:35:00Z",
-      "closedAt": null,
+      "closedAt": "2026-12-15T18:36:53Z",
       "mergedAt": null,
       "project": "torch-compile-fuzzer",
       "related": []
@@ -248,15 +248,15 @@
       "kind": "issue",
       "number": 198102,
       "title": "[functionalization] In-place mutation through a gapped unfold view (step > size) silently zeroes every base element not covered by a window under torch.compile",
-      "state": "open",
-      "stateReason": null,
+      "state": "closed",
+      "stateReason": "completed",
       "review": null,
       "url": "https://github.com/pytorch/pytorch/issues/198102",
       "labels": [
         "triaged"
       ],
       "createdAt": "2026-09-22T02:56:15Z",
-      "closedAt": null,
+      "closedAt": "2026-12-16T00:08:25Z",
       "mergedAt": null,
       "project": "torch-compile-fuzzer",
       "related": []
