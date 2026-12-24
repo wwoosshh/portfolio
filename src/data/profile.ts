@@ -42,11 +42,11 @@ export const profile = profileSchema.parse({
     },
     {
       label: '자체 컴파일러 자체 호스팅',
-      detail: '글 언어의 컴파일러가 두 세대 모두 자기 자신을 컴파일하는 고정점에 도달했습니다. 2세대 수용 테스트 194/194.',
+      detail: '글 언어의 컴파일러가 두 세대 모두 자기 자신을 컴파일하는 고정점에 도달했습니다. 2세대 수용 테스트 227/227(Linux, 1.4.3).',
       status: 'ok',
       statusText: 'self-hosted',
-      evidence: 'https://github.com/wwoosshh/geul-lang/commit/e566d18',
-      figure: { value: '194/194', unit: '통과' },
+      evidence: 'https://github.com/wwoosshh/geul-lang/releases/tag/2g-1.4.3',
+      figure: { value: '227/227', unit: '통과' },
     },
     {
       label: 'AI 개발 에이전트 운영',
@@ -99,7 +99,7 @@ export const profile = profileSchema.parse({
     {
       org: '이루리랩스 (Iruri Labs)',
       product: '패스드림 AI · 학원용 AI 채점 SaaS',
-      period: { start: '2026-06' },
+      period: { start: '2026-06', end: '2026-11' },
       role: '프론트엔드 중심 풀스택 개발',
       employment: '개발 근로 (청운대 취업연계 국가근로)',
       bullets: [
@@ -174,7 +174,7 @@ export const profile = profileSchema.parse({
       group: '언어 · 컴파일러 · 시스템',
       items: [
         { name: 'Python', projects: ['entail', 'torch-compile-fuzzer', 'inversa-bench', 'geul-lang'] },
-        { name: 'x86-64 코드 생성 · PE 실행 파일', projects: ['geul-lang'] },
+        { name: 'x86-64 코드 생성 · PE·ELF 실행 파일', projects: ['geul-lang'] },
         { name: 'CUDA PTX · Vulkan SPIR-V 코드 생성', projects: ['geulpu'] },
         { name: 'Rust', projects: ['geulos', 'gitspace'] },
       ],
