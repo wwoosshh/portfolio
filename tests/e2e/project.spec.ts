@@ -28,6 +28,8 @@ test('대표작 상세 페이지는 정해진 구성과 근거를 갖춘다', as
     expect(linkCount > 0 || linksText.includes('공개 링크가 없습니다.'), `${href}: 링크 섹션이 비어 있다`).toBe(true);
     expect(await page.locator('.metric .evidence').count(), href).toBeGreaterThan(0);
     expect(await page.locator('main').innerText(), href).toContain('AI 코딩 에이전트');
+    // 마크다운에서 `0.76~0.97`처럼 붙여 쓴 물결표 두 개는 취소선이 된다. 범위는 `0.76 ~ 0.97`로 띄어 쓴다.
+    await expect(page.locator('main del'), `${href}: 의도하지 않은 취소선`).toHaveCount(0);
   }
   expect(errors).toEqual([]);
 });

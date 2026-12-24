@@ -21,7 +21,7 @@ const SHORT = new Map([
 ]);
 type Related = { number: number; url: string };
 const relatedOf = (c: (typeof raw.items)[number]): Related[] => (c as { related?: Related[] }).related ?? [];
-// 표는 16줄까지(저장소마다 한 줄 이상). 실을 줄과 싣지 못한 건수는 화면과 같은 함수로 센다.
+// 표는 12줄까지(저장소마다 한 줄 이상). 실을 줄과 싣지 못한 건수는 화면과 같은 함수로 센다.
 const { rows: shown, rest } = printRows(contributions.items);
 const shownUrls = new Set(shown.map((c) => c.url));
 
@@ -122,7 +122,7 @@ test('인쇄: 오픈소스가 개인 프로젝트보다 먼저 나오고, 끝에
   expect(headings.filter((h) => h.startsWith('외부 기여'))).toEqual([]);
   await expect(page.locator('.print .contribs')).toHaveCount(0);
   const briefs = await page.locator('.print .brief').evaluateAll((els) => els.map((e) => e.getAttribute('data-project')));
-  expect(briefs).toEqual(['entail', 'torch-compile-fuzzer', 'geul-lang', 'inversa-bench', 'asahi', 'barun-order', 'mzcube', 'nogada-rpg']);
+  expect(briefs).toEqual(['geulpu', 'entail', 'torch-compile-fuzzer', 'geul-lang', 'inversa-bench', 'asahi', 'barun-order', 'mzcube', 'nogada-rpg']);
 });
 
 test('인쇄 페이지는 검색 엔진 색인을 막는다', async ({ page }) => {

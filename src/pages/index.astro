@@ -9,6 +9,7 @@ import Hero from '../components/scenes/Hero.astro';
 import Highlights from '../components/scenes/Highlights.astro';
 import HowIWork from '../components/scenes/HowIWork.astro';
 import More from '../components/scenes/More.astro';
+import Papers from '../components/scenes/Papers.astro';
 import ProjectScene from '../components/scenes/ProjectScene.astro';
 import Skills from '../components/scenes/Skills.astro';
 import Base from '../layouts/Base.astro';
@@ -23,6 +24,7 @@ const pdfName = `${profile.name}_포트폴리오.pdf`;
 <Base title={title} description={profile.intro[0]} bare>
   <Hero profile={profile} pdfName={pdfName} />
   <Highlights profile={profile} />
+  <Papers profile={profile} />
   <section id="oss" class="container container--wide" aria-labelledby="oss-title">
     <ChapterCard id="oss" num="1장" title="오픈소스" lead="검증받은 기여와 직접 운영하는 오픈소스" />
     <ContributionBoard contributions={site.contributions} byId={site.byId} />

@@ -1,0 +1,80 @@
+---
+import { formatYearMonth } from '../../lib/format';
+import type { Profile } from '../../lib/schema';
+import SectionHeader from '../SectionHeader.astro';
+
+interface Props {
+  profile: Profile;
+}
+
+const { profile } = Astro.props;
+---
+<section id="papers" class="container container--wide" aria-labelledby="papers-title">
+  <SectionHeader id="papers" title="논문" />
+  <ul class="papers">
+    {
+      profile.papers.map((p) => (
+        <li class="paper" data-reveal>
+          <p class="paper__meta">{formatYearMonth(p.date)} · {p.authorship}</p>
+          <h3 class="paper__title">{p.title}</h3>
+          <p class="paper__venue">{p.venue}</p>
+          <p class="paper__summary">{p.summary}</p>
+          <ul class="paper__links">
+            {p.links.map((l) => (
+              <li>
+                <a href={l.url} target="_blank" rel="noopener noreferrer">
+                  {l.label} <span aria-hidden="true">↗</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<style>
+  .papers {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--sp-6);
+  }
+  .paper {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-2);
+    padding-top: var(--sp-3);
+    border-top: 2px solid var(--text);
+  }
+  .paper__meta,
+  .paper__links {
+    font-family: var(--font-mono);
+    font-size: var(--fs-mono);
+  }
+  .paper__meta {
+    color: var(--text-3);
+  }
+  .paper__title {
+    font-size: var(--fs-h3);
+    font-weight: 700;
+    line-height: 1.4;
+  }
+  .paper__venue {
+    font-size: var(--fs-small);
+  }
+  .paper__summary {
+    font-size: var(--fs-small);
+    color: var(--text-2);
+  }
+  .paper__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-1) var(--sp-4);
+  }
+  @media (max-width: 767px) {
+    .papers {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

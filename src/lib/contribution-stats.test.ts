@@ -219,17 +219,17 @@ describe('printRows', () => {
     ...numbered('c/c', 'pr', 300, 3, { state: 'closed' }),
   ];
 
-  test('오늘의 15개는 모두 들어가고 남는 것이 없다', () => {
+  test('줄 수의 상한보다 적으면 모두 들어가고 남는 것이 없다', () => {
     expect(today).toHaveLength(15);
-    const { rows, rest } = printRows(today);
+    const { rows, rest } = printRows(today, 16);
     expect(rest).toBe(0);
     expect(keys(rows)).toEqual(keys(byRepo(today).flatMap((g) => sortByPriority(g.items))));
   });
 
-  test('스무 개이면 16줄만 싣고 4건이 남는다', () => {
+  test('스무 개이면 12줄만 싣고 8건이 남는다', () => {
     const { rows, rest } = printRows(twenty);
-    expect(rows).toHaveLength(16);
-    expect(rest).toBe(4);
+    expect(rows).toHaveLength(12);
+    expect(rest).toBe(8);
   });
 
   test('저장소마다 최소 한 줄이 들어가고, 그 줄은 그 저장소에서 우선순위가 가장 높은 항목이다', () => {
@@ -242,7 +242,7 @@ describe('printRows', () => {
 
   test('남은 자리는 저장소와 상관없이 우선순위 순으로 채운다', () => {
     // 보장된 3줄(A#111, B#204, C#302) 뒤의 13자리: 병합 PR 11개(A#110~#100)가 먼저, 그다음 열린 이슈 2개(B#203, B#202).
-    expect(keys(printRows(twenty).rows)).toEqual([
+    expect(keys(printRows(twenty, 16).rows)).toEqual([
       ...Array.from({ length: 12 }, (_, i) => `a/a#${111 - i}`),
       'b/b#204',
       'b/b#203',

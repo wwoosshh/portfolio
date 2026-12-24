@@ -329,10 +329,10 @@ test('연출이 실패한 방문에서는 남은 인라인 상태가 있어도 �
   expect(result).toEqual({ total: mergedItems.length, left: 0 });
 });
 
-test('장 순서: intro, highlights, oss, personal로 시작하고 목차가 새 장을 가리킨다', async ({ page }) => {
+test('장 순서: intro, highlights, papers, oss, personal로 시작하고 목차가 새 장을 가리킨다', async ({ page }) => {
   await page.goto('/');
   const ids = await page.locator('main > section[id]').evaluateAll((els) => els.map((e) => e.id));
-  expect(ids.slice(0, 4)).toEqual(['intro', 'highlights', 'oss', 'personal']);
+  expect(ids.slice(0, 5)).toEqual(['intro', 'highlights', 'papers', 'oss', 'personal']);
   const hrefs = await page.locator('[data-chapter-link]').evaluateAll((els) => els.map((e) => e.getAttribute('href')));
   expect(hrefs).toEqual(['/#oss', '/#personal', '/#experience', '/#contact']);
 });

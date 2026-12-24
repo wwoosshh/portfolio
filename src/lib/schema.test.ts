@@ -290,6 +290,16 @@ describe('profileSchema', () => {
       evidence: 'https://github.com/wwoosshh',
       figure: { value: String(n), unit: '건' },
     })),
+    papers: [
+      {
+        title: '논문',
+        authorship: '단독 저자',
+        venue: '학술대회 포스터 발표',
+        date: '2026-12',
+        summary: '요약',
+        links: [{ label: 'arXiv', url: 'https://arxiv.org/abs/2611.11581', kind: 'doc' }],
+      },
+    ],
     education: [{ school: '청운대학교', major: '컴퓨터공학과', period: { start: '2022-03' }, status: '재학' }],
     experience: [
       {
@@ -317,6 +327,22 @@ describe('profileSchema', () => {
   test('핵심 성과가 3개보다 적으면 실패한다', () => {
     const result = profileSchema.safeParse({ ...validProfile, highlights: validProfile.highlights.slice(0, 2) });
     expect(result.success).toBe(false);
+  });
+
+  test('논문은 확인할 수 있는 링크가 하나 이상 있어야 한다', () => {
+    const withPaper = (patch: object) => ({ ...validProfile, papers: [{ ...validProfile.papers[0], ...patch }] });
+    expect(profileSchema.safeParse(withPaper({ links: [] })).success).toBe(false);
+    expect(profileSchema.safeParse(withPaper({ links: undefined })).success).toBe(false);
+    expect(profileSchema.safeParse(withPaper({ links: [{ label: 'PDF', url: 'paper.pdf', kind: 'doc' }] })).success).toBe(false);
+  });
+
+  test('논문의 저자 역할과 발표한 곳은 비워 둘 수 없고 날짜는 YYYY-MM이다', () => {
+    const accepts = (patch: object) =>
+      profileSchema.safeParse({ ...validProfile, papers: [{ ...validProfile.papers[0], ...patch }] }).success;
+    expect(accepts({})).toBe(true);
+    expect(accepts({ authorship: '' })).toBe(false);
+    expect(accepts({ venue: '' })).toBe(false);
+    expect(accepts({ date: '2026-12-21' })).toBe(false);
   });
 
   test('핵심 성과의 큰 숫자는 숫자 또는 숫자/숫자 형식이다', () => {
