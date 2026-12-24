@@ -255,6 +255,18 @@ const highlightSchema = z.strictObject({
   }),
 });
 
+/** 논문. 누구나 열어 볼 수 있는 논문이나 공식 발표 목록의 링크가 하나 이상 있어야 한다. */
+const paperSchema = z.strictObject({
+  title: z.string().min(1),
+  // 저자 역할(단독 저자, 제1저자 등).
+  authorship: z.string().min(1),
+  // 발표한 곳과 상태. 심사 중인 논문은 투고라고 적는다.
+  venue: z.string().min(1),
+  date: yearMonth,
+  summary: z.string().min(1),
+  links: z.array(linkSchema).min(1),
+});
+
 const skillGroupSchema = z.strictObject({
   group: z.string().min(1),
   items: z
@@ -274,6 +286,7 @@ export const profileSchema = z.strictObject({
     site: httpUrl.optional(),
   }),
   highlights: z.array(highlightSchema).min(3).max(4),
+  papers: z.array(paperSchema).min(1),
   education: z.array(educationSchema).min(1),
   military: militarySchema.optional(),
   experience: z.array(experienceSchema),

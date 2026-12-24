@@ -57,6 +57,32 @@ export const profile = profileSchema.parse({
       figure: { value: String(asahi.mergedPrs), unit: '건 병합' },
     },
   ],
+  papers: [
+    {
+      title: '정수 누산과 정밀도 계약에 기반한 비트 단위 재현 가능한 로컬 LLM 추론 엔진',
+      authorship: '단독 저자',
+      venue: '한국소프트웨어종합학술대회(KSC 2026) 포스터 발표',
+      date: '2026-12',
+      summary:
+        'GeulPU의 설계와 검증을 정리했습니다. 곱의 합을 정수로 계산하고 남은 실수 연산의 순서와 반올림을 계약으로 고정해, 정밀 모드에서 NVIDIA와 AMD의 GPU 4종이 82,673스텝 동안 같은 로짓을 냈습니다.',
+      links: [
+        {
+          label: 'KSC 2026 발표논문 목록 (P3.8-01)',
+          url: 'http://sub.kiise.or.kr/conference/2026/KSC/paper_index.asp?SHOW_PAGE=1&SHOW_PAGESIZE=20&SHOW_FLD=Title&SHOW_VLU=%C3%DF%B7%D0%20%BF%A3%C1%F8',
+          kind: 'doc',
+        },
+      ],
+    },
+    {
+      title: 'Same Error, Different Recovery: How Delivery Changes LLM Agent Behavior',
+      authorship: '제1저자, 마드리드 공과대학교 연구진과 공저',
+      venue: 'arXiv 공개, 학술지 투고',
+      date: '2026-11',
+      summary:
+        '도구 호출이 실패했을 때 같은 오류를 어떻게 전달하느냐에 따라 LLM 에이전트의 다음 행동이 달라지는지 공개 모델 13종으로 쟀습니다. 실패한 호출을 남겨 두고 새 사용자 턴으로 알리자 ToolMaze의 명시적 오류 과제에서 7~8B 모델의 성공률이 14.2%p 올랐고, Loud/Quiet에서는 뚜렷한 이득이 없었습니다.',
+      links: [{ label: 'arXiv:2611.11581', url: 'https://arxiv.org/abs/2611.11581', kind: 'doc' }],
+    },
+  ],
   education: [
     {
       school: '청운대학교 인천캠퍼스',
@@ -137,6 +163,7 @@ export const profile = profileSchema.parse({
     {
       group: 'AI/ML 시스템',
       items: [
+        { name: 'LLM 추론 엔진 (양자화, KV 캐시, 추측 디코딩)', projects: ['geulpu'] },
         { name: 'PyTorch · torch.compile', projects: ['torch-compile-fuzzer'] },
         { name: 'vLLM · SGLang · transformers', projects: ['entail'] },
         { name: 'Triton', projects: ['entail', 'torch-compile-fuzzer'] },
@@ -148,6 +175,7 @@ export const profile = profileSchema.parse({
       items: [
         { name: 'Python', projects: ['entail', 'torch-compile-fuzzer', 'inversa-bench', 'geul-lang'] },
         { name: 'x86-64 코드 생성 · PE 실행 파일', projects: ['geul-lang'] },
+        { name: 'CUDA PTX · Vulkan SPIR-V 코드 생성', projects: ['geulpu'] },
         { name: 'Rust', projects: ['geulos', 'gitspace'] },
       ],
     },
