@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-16T09:30:05.092Z",
+  "asOf": "2026-12-25T01:18:55.109Z",
   "author": "wwoosshh",
   "excludeOwners": [
     "wwoosshh",
@@ -196,7 +196,7 @@
       "title": "[aot_autograd] Regenerate output aliases of merged (synthetic-base) inputs from metadata",
       "state": "open",
       "stateReason": null,
-      "review": "changes_requested",
+      "review": null,
       "url": "https://github.com/pytorch/pytorch/pull/198097",
       "labels": [
         "triaged"
