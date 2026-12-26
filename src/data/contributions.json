@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-25T01:18:55.109Z",
+  "asOf": "2026-12-26T01:09:58.385Z",
   "author": "wwoosshh",
   "excludeOwners": [
     "wwoosshh",
@@ -158,15 +158,15 @@
       "kind": "issue",
       "number": 198095,
       "title": "[aot_autograd] Output that is a view of an aliased input (synthetic base) is regenerated from the wrong tensor: ta[0] returns t0[0], ta.view(-1) asserts on ViewMeta shape",
-      "state": "open",
-      "stateReason": null,
+      "state": "closed",
+      "stateReason": "completed",
       "review": null,
       "url": "https://github.com/pytorch/pytorch/issues/198095",
       "labels": [
         "triaged"
       ],
       "createdAt": "2026-09-22T02:35:01Z",
-      "closedAt": null,
+      "closedAt": "2026-12-25T21:58:58Z",
       "mergedAt": null,
       "project": "torch-compile-fuzzer",
       "related": []
@@ -194,16 +194,17 @@
       "kind": "pr",
       "number": 198097,
       "title": "[aot_autograd] Regenerate output aliases of merged (synthetic-base) inputs from metadata",
-      "state": "open",
+      "state": "merged",
       "stateReason": null,
-      "review": null,
+      "review": "approved",
       "url": "https://github.com/pytorch/pytorch/pull/198097",
       "labels": [
+        "Merged",
         "triaged"
       ],
       "createdAt": "2026-09-22T02:35:05Z",
-      "closedAt": null,
-      "mergedAt": null,
+      "closedAt": "2026-12-25T21:58:59Z",
+      "mergedAt": "2026-12-25T21:58:59Z",
       "project": "torch-compile-fuzzer",
       "related": []
     },
@@ -351,6 +352,22 @@
       "closedAt": "2026-09-30T20:01:46Z",
       "mergedAt": "2026-09-30T20:01:46Z",
       "project": "torch-compile-fuzzer",
+      "related": []
+    },
+    {
+      "repo": "pytorch/pytorch",
+      "kind": "issue",
+      "number": 211158,
+      "title": "[aot_autograd] Graph is reused when overlapping inputs are views of a different-sized base: inductor raises \"expected size 8==4\"",
+      "state": "open",
+      "stateReason": null,
+      "review": null,
+      "url": "https://github.com/pytorch/pytorch/issues/211158",
+      "labels": [],
+      "createdAt": "2026-12-25T19:41:48Z",
+      "closedAt": null,
+      "mergedAt": null,
+      "project": null,
       "related": []
     },
     {
@@ -598,6 +615,20 @@
       "firstAt": "2026-09-22T02:35:22Z",
       "lastAt": "2026-09-22T02:35:22Z",
       "link": "https://github.com/pytorch/pytorch/issues/197893#issuecomment-5770407235"
+    },
+    {
+      "repo": "pytorch/pytorch",
+      "kind": "issue",
+      "number": 204033,
+      "title": "[Inductor] Fails to preserve aliasing between conjugate imaginary view and base tensor",
+      "state": "open",
+      "url": "https://github.com/pytorch/pytorch/issues/204033",
+      "author": "Guaiiii-a11y",
+      "review": null,
+      "comments": 1,
+      "firstAt": "2026-12-25T19:23:37Z",
+      "lastAt": "2026-12-25T19:23:37Z",
+      "link": "https://github.com/pytorch/pytorch/issues/204033#issuecomment-8074503197"
     }
   ],
   "own": {
