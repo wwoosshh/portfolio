@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-26T01:09:58.385Z",
+  "asOf": "2026-12-27T00:45:09.391Z",
   "author": "wwoosshh",
   "excludeOwners": [
     "wwoosshh",
@@ -363,7 +363,9 @@
       "stateReason": null,
       "review": null,
       "url": "https://github.com/pytorch/pytorch/issues/211158",
-      "labels": [],
+      "labels": [
+        "triaged"
+      ],
       "createdAt": "2026-12-25T19:41:48Z",
       "closedAt": null,
       "mergedAt": null,
